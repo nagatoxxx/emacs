@@ -19,8 +19,7 @@
   "_"   '(evil-window-split                  :wk "split below")
 
   ;; buffers
-  "b"  '(:ignore t            :wk "buffer")
-  "bb" '(consult-buffer       :wk "switch")
+  "b"  '(:ignore t            :wk "buffer") "bb" '(consult-buffer       :wk "switch")
   "br" '(revert-buffer-quick  :wk "revert")
 
   ;; files

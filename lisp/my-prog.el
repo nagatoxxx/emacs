@@ -103,6 +103,42 @@
   (shr-use-colors nil)    
   (shr-max-width 90))     
 
+(use-package minuet
+  :ensure t
+  :bind
+  (("M-i" . my/minuet-show)
+   :map minuet-active-mode-map
+   ("RET"      . minuet-accept-suggestion)
+   ("<return>" . minuet-accept-suggestion)
+   ("<escape>" . minuet-dismiss-suggestion))
+  
+  :config
+  (setq minuet-provider 'openai-fim-compatible
+        minuet-n-completions 1
+        minuet-context-window 1024)
+  (plist-put minuet-openai-fim-compatible-options :end-point "http://localhost:11434/v1/completions")
+  (plist-put minuet-openai-fim-compatible-options :name "Ollama")
+  (plist-put minuet-openai-fim-compatible-options :api-key "TERM")
+  (plist-put minuet-openai-fim-compatible-options :model "qwen2.5-coder:1.5b-base")
+  (minuet-set-optional-options minuet-openai-fim-compatible-options :max_tokens 64)
+  (defun my/minuet-dismiss-on-other-key ()
+    (when (and (bound-and-true-p minuet-active-mode)
+               (not (memq this-command
+                          '(minuet-accept-suggestion
+                            minuet-dismiss-suggestion
+                            minuet-show-suggestion
+                            my/minuet-show))))
+      (minuet-dismiss-suggestion)))
+  (defun my/minuet-show ()
+    "Закрыть всплывающий список автодополнения и запросить подсказку minuet."
+    (interactive)
+    (when (and (bound-and-true-p company-mode) (fboundp 'company-abort))
+      (company-abort))
+    (when (fboundp 'corfu-quit)
+      (corfu-quit))
+    (minuet-show-suggestion))
+  (add-hook 'pre-command-hook #'my/minuet-dismiss-on-other-key))
+
 (add-to-list 'load-path (expand-file-name "lang" (file-name-directory load-file-name)))
 
 (add-hook 'prog-mode-hook #'hs-minor-mode)
