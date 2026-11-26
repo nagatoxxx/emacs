@@ -25,8 +25,8 @@
   (yas-global-mode 1))
 
 (with-eval-after-load 'yasnippet
-  (define-key yas-keymap (kbd "M-j") #'yas-next-field)
-  (define-key yas-keymap (kbd "M-k") #'yas-prev-field)
+  (define-key yas-keymap (kbd "C-j") #'yas-next-field)
+  (define-key yas-keymap (kbd "C-k") #'yas-prev-field)
 
   (define-key yas-keymap (kbd "TAB")
     #'yas-next-field-or-maybe-expand)
