@@ -33,12 +33,11 @@
          (format " %s %d" (nerd-icons-mdicon "nf-md-alert_box" :face 'warning) warnings))))))
 
 (defun my-mode-line-lsp ()
-  (when-let* (((bound-and-true-p eglot--managed-mode))
-              (server (eglot-current-server)))
-    (format 
-            " %s"
-            (propertize (or (plist-get (eglot--server-info server) :name) "LSP")
-                        'face 'bold))))
+  (when-let* (((bound-and-true-p lsp-mode))
+              (workspace (car (lsp-workspaces)))
+              (server-id (lsp--workspace-server-id workspace)))
+    (concat " "
+            (propertize (symbol-name server-id) 'face 'bold))))
 
 (defun my-mode-line-mode ()
   (format-mode-line mode-name))

@@ -7,12 +7,68 @@
       '(read-only t cursor-intangible t face minibuffer-prompt))
 (add-hook 'minibuffer-setup-hook #'cursor-intangible-mode)
 
-(use-package eglot
-  :ensure nil
-  :defer t
+(use-package lsp-mode
+  :ensure t
+  :init
+  (setq lsp-enable-indentation nil
+        lsp-enable-on-type-formatting nil)
+  :commands (lsp lsp-deferred)
+  :custom
+  (lsp-eldoc-enable-hover t)
+  (lsp-headerline-breadcrumb-enable nil)
+  (lsp-eldoc-render-all t))
+
+(use-package yasnippet
+  :ensure t
+  :demand t
   :config
-  (add-to-list 'eglot-ignored-server-capabilities
-           :documentOnTypeFormattingProvider))
+  (yas-global-mode 1))
+
+(with-eval-after-load 'yasnippet
+  (define-key yas-keymap (kbd "M-j") #'yas-next-field)
+  (define-key yas-keymap (kbd "M-k") #'yas-prev-field)
+
+  (define-key yas-keymap (kbd "TAB")
+    #'yas-next-field-or-maybe-expand)
+  (define-key yas-keymap (kbd "<backtab>")
+    #'yas-prev-field)
+  )
+
+(use-package posframe
+  :ensure t)
+
+(with-eval-after-load 'lsp-mode
+  (setq lsp-completion-show-detail t
+        lsp-signature-function #'lsp-signature-posframe
+        lsp-signature-auto-activate
+        '(:on-trigger-char :after-completion :on-server-request))
+  (setq lsp-signature-posframe-params
+        (plist-put lsp-signature-posframe-params :height nil))
+  (setq lsp-signature-posframe-params
+        (plist-put lsp-signature-posframe-params :max-height 10)))
+
+(use-package eldoc
+  :ensure t
+  :defer t
+  :init
+  (setq eldoc-echo-area-use-multiline-p 2)
+  (setq eldoc-echo-area-display-truncation-message nil)
+  :custom
+  (eldoc-echo-area-prefer-doc-buffer t)
+  (eldoc-echo-area-prefer-doc-buffer t))
+
+(defun my/eldoc-diagnostics-first ()
+  (when (and (bound-and-true-p lsp-managed-mode)
+             (bound-and-true-p flymake-mode))
+    (setq-local eldoc-documentation-strategy
+                #'eldoc-documentation-compose-eagerly)
+    (remove-hook 'eldoc-documentation-functions
+                 #'flymake-eldoc-function t)
+    (add-hook 'eldoc-documentation-functions
+              #'flymake-eldoc-function nil t)))
+
+(add-hook 'lsp-managed-mode-hook #'my/eldoc-diagnostics-first)
+(add-hook 'flymake-mode-hook #'my/eldoc-diagnostics-first)
 
 (use-package vertico
   :ensure t

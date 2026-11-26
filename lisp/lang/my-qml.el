@@ -1,7 +1,7 @@
 ;;; -*- lexical-binding: t; -*-
 (use-package qml-mode
   :ensure t
-  :hook (qml-mode . eglot-ensure))
+  :hook (qml-mode . lsp-mode))
 
 (with-eval-after-load 'eglot
   (add-to-list 'eglot-server-programs

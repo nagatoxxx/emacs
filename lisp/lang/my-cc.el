@@ -6,7 +6,7 @@
 
 (use-package cc-mode
   :ensure nil
-  :hook (((c-mode c++-mode) . eglot-ensure)
+  :hook (((c-mode c++-mode) . lsp-deferred)
          ((c-mode c++-mode) . my-cc-setup)))
 
 (provide 'lang/my-cc)

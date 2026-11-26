@@ -46,7 +46,6 @@
   "pa" '(recompile                     :wk "recompile (again)")
 
   ;; code
-  "c"  '(:ignore t :wk "code")
 
   ;; errors
   "e"  '(:ignore t                            :wk "errors")
@@ -69,13 +68,15 @@
   "ot" '(my/toggle-vterm      :wk "terminal")
   "op" '(treemacs             :wk "project tree")
   "oP" '(treemacs-find-file   :wk "reveal file in tree")
+  "om" '(minimap-mode         :wk "toggle minimap")
+  "od" '(eldoc-doc-buffer     :wk "documentation")
 
   ;; toggles
   "t"  '(:ignore t                  :wk "toggle")
   "tt" '(consult-theme              :wk "theme")
   "tl" '(display-line-numbers-mode  :wk "line numbers")
   "tw" '(visual-line-mode           :wk "word wrap")
-  "tb" '(global-blamer-mode               :wk "blame current line")
+  "tb" '(global-blamer-mode         :wk "blame current line")
 
   ;; narrowing
   "n"  '(:ignore t           :wk "narrow")
@@ -90,14 +91,14 @@
   "qq" '(evil-quit                  :wk "quit buffer")
   "qr" '(restart-emacs              :wk "restart emacs"))
 
-(with-eval-after-load 'eglot
-  (my-leader :keymaps 'eglot-mode-map
-    "cd" '(xref-find-definitions        :wk "definition")
-    "cD" '(eglot-find-declaration       :wk "declaration")
-    "cR" '(xref-find-references         :wk "references")
-    "ci" '(eglot-find-implementation    :wk "implementations")
-    "ca" '(eglot-code-actions           :wk "code actions")
-    "cr" '(eglot-rename                 :wk "rename")
-    ))
+(with-eval-after-load 'lsp-mode
+  (my-leader :keymaps 'lsp-mode-map
+    "c"  '(:ignore t                 :wk "code")
+    "cd" '(lsp-find-definition       :wk "definition")
+    "cD" '(lsp-find-declaration      :wk "declaration")
+    "cR" '(lsp-find-references       :wk "references")
+    "ci" '(lsp-find-implementation   :wk "implementations")
+    "ca" '(lsp-execute-code-action   :wk "code actions")
+    "cr" '(lsp-rename                :wk "rename")))
 
 (provide 'my-keys)
