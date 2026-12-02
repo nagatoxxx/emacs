@@ -9,4 +9,13 @@
   :hook (((c-mode c++-mode) . lsp-deferred)
          ((c-mode c++-mode) . my-cc-setup)))
 
+(with-eval-after-load 'lsp-mode
+  (add-to-list 'lsp-disabled-clients 'clangd)
+
+  (lsp-register-client
+   (make-lsp-client
+    :new-connection (lsp-stdio-connection '("clice" "serve"))
+    :activation-fn (lsp-activate-on "c" "cpp")
+    :server-id 'clice)))
+
 (provide 'lang/my-cc)
