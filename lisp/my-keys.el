@@ -87,9 +87,7 @@
   "h"  '(:keymap help-map        :wk "help")
 
   ;; session
-  "q"  '(:ignore t                  :wk "quit")
-  "qq" '(evil-quit                  :wk "quit buffer")
-  "qr" '(restart-emacs              :wk "restart emacs"))
+  "q" '(evil-quit                  :wk "quit buffer"))
 
 (with-eval-after-load 'lsp-mode
   (my-leader :keymaps 'lsp-mode-map

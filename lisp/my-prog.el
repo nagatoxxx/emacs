@@ -34,8 +34,12 @@
     #'yas-prev-field)
   )
 
-(use-package posframe
-  :ensure t)
+(add-hook 'lsp-completion-mode-hook
+          (lambda ()
+            (when lsp-completion-mode
+              (setq-local company-backends
+                          (cons 'company-files
+                                (remove 'company-files company-backends))))))
 
 (with-eval-after-load 'lsp-mode
   (setq lsp-completion-show-detail t
@@ -51,7 +55,7 @@
   :ensure t
   :defer t
   :init
-  (setq eldoc-echo-area-use-multiline-p 2)
+  (setq eldoc-echo-area-use-multiline-p 1)
   (setq eldoc-echo-area-display-truncation-message nil)
   :custom
   (eldoc-echo-area-prefer-doc-buffer t)
@@ -196,8 +200,6 @@
   (add-hook 'pre-command-hook #'my/minuet-dismiss-on-other-key))
 
 (add-to-list 'load-path (expand-file-name "lang" (file-name-directory load-file-name)))
-
-(add-hook 'prog-mode-hook #'hs-minor-mode)
 
 (require 'lang/my-haskell)
 (require 'lang/my-cmake)
